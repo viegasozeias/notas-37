@@ -10,3 +10,8 @@ Página e app (PWA) do SMK37 Culto, um firmware pessoal para o teclado SMK-37 El
 Abra a página no Chrome e use "Instalar app" para ter o ícone e usar sem internet.
 
 Firmware não oficial, sem ligação com a M-VAVE. Software livre sob a GPL-3.0 (veja LICENSE).
+
+## Código-fonte
+
+O código completo do firmware e desta página (as mudanças do SMK37 Culto sobre o Stage 37) está em
+[codigo-fonte/](codigo-fonte/), versão 7d1ed62. Para compilar, siga o CULTO.md dentro do arquivo.
