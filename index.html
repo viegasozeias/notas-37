@@ -88,6 +88,9 @@
   #editor .cols { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
   #editor .col { background: #111614; border: 1px solid var(--borda); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
   #editor .col b { color: #fff; font-size: 13px; }
+  #editor .b2tit { grid-column: 1 / -1; font-size: 13px; color: var(--fraco); margin-top: 6px; }
+  #editor .b2tit b { color: #fff; }
+  #editor .col.vazio { opacity: .6; }
   #editor label { font-size: 11px; color: var(--fraco); display: flex; flex-direction: column; gap: 2px; }
   #editor select { width: 100%; background: #1f2623; color: var(--texto); border: 1px solid #3c4642; border-radius: 6px; padding: 6px 4px; font-size: 13px; }
   #editor .cores { display: flex; flex-wrap: wrap; gap: 3px; }
@@ -157,7 +160,7 @@
 </head>
 <body>
 <header class="topo"><div>
-  <a class="logo" href="#tocar">SMK37 CULTO <small>base Stage 37 v1.2.1</small></a>
+  <a class="logo" href="#tocar">SMK37 CULTO <small>base Stage 37 v1.2.1 · site 25/12 (banco 2)</small></a>
   <nav id="abas"><a href="#tocar">Tocar</a><a href="#mapas">Mapas</a><a href="#instalar">Instalar</a><a href="#manual">Manual</a><a href="#novidades">Novidades</a><a href="#sobre">Sobre</a></nav>
 </div></header>
 <main>
@@ -194,7 +197,7 @@
 
   <section id="editor" data-aba="mapas">
     <h2>Editor de pads</h2>
-    <p class="sub" style="margin:0">Cada coluna é de um timbre (em cima o principal, embaixo a camada) ou de funções (cada pad a sua). O simulador religa com o mapa novo a cada mudança.</p>
+    <p class="sub" style="margin:0">Cada coluna é de um timbre (em cima o principal, embaixo a camada) ou de funções (cada pad a sua). Abaixo, o banco 2: mais 8 timbres. O simulador religa com o mapa novo a cada mudança.</p>
     <div class="cols" id="cols"></div>
     <div class="rodape"><span class="memtxt"></span><button id="padrao">Voltar ao padrão</button><input id="nomemapa" maxlength="30" placeholder="Nome do mapa"><button id="salvamapa">Salvar em Meus mapas</button></div>
     <div class="membar"></div>
@@ -346,6 +349,7 @@
   <section class="painel">
     <h2>Do SMK37 Culto (dezembro de 2026)</h2>
     <div class="lista">
+      <div><b>Banco 2 no editor</b>Abaixo das 8 colunas, mais 8 timbres para o banco 2 dos pads (KNOB BANK + FADER BANK juntos no teclado). A memória conta os dois bancos; os mapas salvos continuam valendo, com o banco 2 vazio.</div>
       <div><b>Fundo com movimento</b>O fundo do HOLD não é mais uma nota reta: o brilho abre e fecha devagar, o volume respira, o som passeia entre os lados e um coro desafina de leve as cópias. O fader 1, no FADER BANK, regula o quanto (0 deixa parado).</div>
       <div><b>Troca de acorde sem desligar</b>Com o fundo tocando, um toque no PLAY e o novo acorde: o antigo segue até o novo entrar. Segurar o PLAY 1 s desliga.</div>
       <div><b>Pads de efeito</b>Uma coluna pode tocar áudios inteiros com um toque: o kit pronto (Kick, Clap, Wood, Tumbas, Tons, Boom, Swell e outros) ou um áudio seu. Tocar de novo recomeça o som, como um pad de bateria.</div>
@@ -1124,12 +1128,17 @@ window.CULTO_KIT={"Kick 1":{"nome":"Kick 1","seg":0.45,"fmt":0,"data":"f3cnd3cmO
     return { name: 'EFEITOS ' + (i + 1), sub: 'Efeitos dos pads', type: B.T.SAMPLE, icon: 5, fx: B.FX.NONE, data: cacheEf.get(chave) };
   }
   let Bref = null;
+  /* cols: as 8 colunas do banco 1 e, se tiver, mais 8 do banco 2 dos pads (KNOB BANK + FADER BANK no teclado): so timbres
+   * ({ tipo: 'timbre', nome, cor }) ou null (vazio). Um mapa antigo, de 8, vira 16 com o banco 2 vazio */
+  const norm = (cols) => (cols.length >= 16 ? cols.slice(0, 16) : cols.concat(new Array(16 - cols.length).fill(null)))
+    .map((c, i) => (i < 8 || (c && c.tipo === 'timbre' && c.nome) ? c : null));
+  const temBanco2 = (cols) => cols.slice(8).some(Boolean);
   function slotsDe(cols, lib) {
-    return cols.map((c, i) => (c.tipo === 'timbre' ? lib.find((t) => t.name === c.nome) || null : c.tipo === 'efeito' && Bref ? efeitoSlot(Bref, c, i) : null));
+    return cols.map((c, i) => (!c ? null : c.tipo === 'timbre' ? lib.find((t) => t.name === c.nome) || null : c.tipo === 'efeito' && Bref ? efeitoSlot(Bref, c, i) : null));
   }
   function mapaDe(cols) {
     const m = new Uint8Array(16);
-    cols.forEach((c, i) => {
+    cols.slice(0, 8).forEach((c, i) => {
       if (c.tipo === 'timbre') { m[i] = PD.TIMBRE; m[i + 8] = PD.TIMBRE; }
       else if (c.tipo === 'efeito') { m[i] = c.cima && c.cima.data ? PD.EFEITO : PD.NADA; m[i + 8] = c.baixo && c.baixo.data ? PD.EFEITO : PD.NADA; }
       else { m[i] = c.cima; m[i + 8] = c.baixo; }
@@ -1138,7 +1147,7 @@ window.CULTO_KIT={"Kick 1":{"nome":"Kick 1","seg":0.45,"fmt":0,"data":"f3cnd3cmO
   }
   function monta(B, cols, lib) {
     Bref = B;
-    const slots = slotsDe(cols, lib), base = B.buildBank(slots, B.ctlPadrao(), cols.map((c) => c.cor | 0));
+    const slots = slotsDe(cols, lib), base = B.buildBank(slots, B.ctlPadrao(), cols.map((c) => (c ? c.cor | 0 : 0)));
     const b = new Uint8Array(base.length + 20), v = new DataView(b.buffer);
     b.set(base);
     b.set([0x50, 0x4B, 0x44, 0x31], base.length);   /* "PKD1" */
@@ -1147,7 +1156,7 @@ window.CULTO_KIT={"Kick 1":{"nome":"Kick 1","seg":0.45,"fmt":0,"data":"f3cnd3cmO
     return b;
   }
   const usa = (B) => { Bref = B; };
-  const api = { PD, FUNCOES, PADRAO, BIBLIOTECA, usa, slotsDe, mapaDe, monta };
+  const api = { PD, FUNCOES, PADRAO, BIBLIOTECA, usa, norm, temBanco2, slotsDe, mapaDe, monta };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.CultoBanco = api;
 })(this);
 
@@ -1789,7 +1798,8 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
   for (const e of window.PALCO_EXTRAS || [])        /* o ENSEMBLE gravado soa como pad: fica com os pads */
     lib.push({ id: e.name, cat: e.name === 'ENSEMBLE' ? 'Synth: pads' : e.cat, name: e.name, sub: e.name === 'ENSEMBLE' ? 'Pad de conjunto gravado' : e.sub, type: B.T.SAMPLE, icon: e.icon, fx: e.fx, data: Uint8Array.from(atob(e.b64), (c) => c.charCodeAt(0)) });
   try { cols = JSON.parse(localStorage.getItem(CK)); } catch (e) { cols = null; }
-  if (!Array.isArray(cols) || cols.length !== 8) cols = C.PADRAO();
+  const okCols = (cs) => Array.isArray(cs) && (cs.length === 8 || cs.length === 16) && cs.slice(0, 8).every((c) => c && c.tipo);
+  cols = C.norm(okCols(cols) ? cols : C.PADRAO());   /* sempre 16: as 8 colunas e o banco 2 (null = vazio) */
   const cats = [...new Set(lib.map((t) => t.cat))];
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
   /* o espaco para os timbres em cada firmware do Elite (medido na compilacao: 0x97400 menos a imagem basica). A pagina
@@ -1799,7 +1809,7 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
   const opcao = (usado) => OPC.find((o) => usado <= o.max) || OPC[OPC.length - 1];
   const MAXB = OPC[OPC.length - 1].max, KB = (n) => (n > 0 && n < 1024 ? '<1' : Math.round(n / 1024)) + ' KB';
   const tamanho = (cs) => B.sizeOf(C.slotsDe(cs, lib));
-  const comTimbre = (i, nome) => cols.map((c, j) => (j === i ? Object.assign({}, c, { tipo: 'timbre', nome }) : c));
+  const comTimbre = (i, nome) => cols.map((c, j) => (j === i ? Object.assign({ cor: 2 }, c, { tipo: 'timbre', nome }) : c));
   /* a lista de timbres de uma coluna: o que nao cabe no teclado (com as outras colunas como estao) fica desligado */
   const opTimbres = (sel, i) => cats.map((cat) => '<optgroup label="' + esc(cat) + '">' + lib.filter((t) => t.cat === cat).map((t) => {
     const cabe = t.name === sel || tamanho(comTimbre(i, t.name)) <= MAXB;
@@ -1808,7 +1818,7 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
   const coresDe = (c) => '<div class="cores">' + B.CORES.map((k, j) => '<button data-cor="' + j + '" title="' + esc(k[0]) + '" class="' + ((c.cor | 0) === j ? 'on' : '') + '" style="background:' + k[1] + '"></button>').join('') + '</div>';
   const opFunc = (sel) => C.FUNCOES.map(([v, n]) => '<option value="' + v + '"' + (v === sel ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
   function editor() {
-    $('#cols').innerHTML = cols.map((c, i) => '<div class="col" data-i="' + i + '"><b>Coluna ' + (i + 1) + '</b>' +
+    $('#cols').innerHTML = cols.slice(0, 8).map((c, i) => '<div class="col" data-i="' + i + '"><b>Coluna ' + (i + 1) + '</b>' +
       '<label>Tipo<select data-k="tipo"><option value="timbre"' + (c.tipo === 'timbre' ? ' selected' : '') + '>Timbre</option><option value="func"' + (c.tipo === 'func' ? ' selected' : '') + '>Funções</option><option value="efeito"' + (c.tipo === 'efeito' ? ' selected' : '') + '>Efeitos</option></select></label>' +
       (c.tipo === 'timbre'
         ? '<label>Timbre<select data-k="nome">' + opTimbres(c.nome, i) + '</select></label>' + coresDe(c)
@@ -1818,17 +1828,20 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
             : '<small>vazio</small>') + '<select data-efk="' + k + '"><option value="">Do kit pronto…</option>' + Object.keys(KIT).map((n) => '<option' + (e && e.nome === n ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select>' +
             '<label class="arq">' + (e && e.data ? 'Seu áudio' : 'Seu áudio do Mac') + '<input type="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.aif,.aiff" data-ef="' + k + '" hidden></label></div>'; }).join('') + coresDe(c)
         : '<label>Pad de cima<select data-k="cima">' + opFunc(c.cima) + '</select></label><label>Pad de baixo<select data-k="baixo">' + opFunc(c.baixo) + '</select></label>') +
-      '</div>').join('');
+      '</div>').join('') +
+      '<div class="b2tit"><b>Banco 2 dos pads</b> · mais 8 timbres, em cima o principal e embaixo a camada. No teclado, KNOB BANK + FADER BANK juntos trocam de banco. A memória é a mesma dos dois bancos.</div>' +
+      cols.slice(8).map((c, j) => '<div class="col' + (c ? '' : ' vazio') + '" data-i="' + (j + 8) + '"><b>Banco 2 · ' + (j + 1) + '</b>' +
+        '<label>Timbre<select data-k="nome"><option value=""' + (c ? '' : ' selected') + '>Vazio</option>' + opTimbres(c ? c.nome : '', j + 8) + '</select></label>' + (c ? coresDe(c) : '') + '</div>').join('');
     memoria();
     const agora = JSON.stringify(cols);
-    document.querySelectorAll('#biblio button').forEach((b) => b.classList.toggle('on', JSON.stringify(resolve(C.BIBLIOTECA[+b.dataset.m].cols)) === agora));
-    document.querySelectorAll('#meus [data-u]').forEach((b) => b.classList.toggle('on', meus[+b.dataset.u] && JSON.stringify(meus[+b.dataset.u].cols) === agora));
+    document.querySelectorAll('#biblio button').forEach((b) => b.classList.toggle('on', JSON.stringify(C.norm(resolve(C.BIBLIOTECA[+b.dataset.m].cols))) === agora));
+    document.querySelectorAll('#meus [data-u]').forEach((b) => b.classList.toggle('on', meus[+b.dataset.u] && JSON.stringify(C.norm(meus[+b.dataset.u].cols)) === agora));
     padEls.forEach((el, i) => { const [a, b] = padInfo(i); el.children[0].textContent = a; el.children[1].textContent = b; });
   }
   /* a barra de memoria: cada timbre um pedaco, na cor do pad; os motores do Rhodes e do orgao, cinza */
   function memoria() {
     const slots = C.slotsDe(cols, lib), usado = B.sizeOf(slots), partes = [];
-    slots.forEach((t, i) => { if (t) partes.push([t.name + ' (coluna ' + (i + 1) + ')', (t.data.length + 3) & ~3, B.CORES[cols[i].cor | 0][1]]); });
+    slots.forEach((t, i) => { if (t) partes.push([t.name + (i < 8 ? ' (coluna ' + (i + 1) + ')' : ' (banco 2, ' + (i - 7) + ')'), (t.data.length + 3) & ~3, B.CORES[cols[i].cor | 0][1]]); });
     Object.keys(B.MOTOR).forEach((k) => { if (slots.some((t) => t && t.type === +k)) partes.push([+k === B.T.RHODES ? 'Motor do Rhodes' : 'Motor do órgão', B.MOTOR[k], '#8a8f8c']); });
     const html = partes.map(([n, b, cor]) => '<i title="' + esc(n + ': ' + KB(b)) + '" style="width:' + (b / MAXB * 100) + '%;background:' + cor + '"></i>').join('');
     document.querySelectorAll('.membar').forEach((el) => { el.innerHTML = html; el.classList.toggle('cheia', usado > MAXB); });
@@ -1849,7 +1862,7 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
     naoCabe.t = setTimeout(() => { el.hidden = true; }, 6000);
   }
   const copia = () => JSON.parse(JSON.stringify(cols));
-  if (tamanho(cols) > MAXB) cols = C.PADRAO();   /* um mapa guardado que nao cabe mais: volta ao padrao */
+  if (tamanho(cols) > MAXB) cols = C.norm(C.PADRAO());   /* um mapa guardado que nao cabe mais: volta ao padrao */
   function aplica() {
     try { localStorage.setItem(CK, JSON.stringify(cols)); } catch (e) { /* sem memoria: so nesta visita */ }
     editor();
@@ -1861,7 +1874,8 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
     const col = e.target.closest('.col'), k = e.target.dataset.k;
     if (!col || !k) return;
     const i = +col.dataset.i, c = cols[i], antes = copia();
-    if (k === 'tipo') cols[i] = e.target.value === 'timbre' ? { tipo: 'timbre', nome: 'WARM PAD', cor: 2 } : e.target.value === 'efeito' ? { tipo: 'efeito', cor: 1, cima: null, baixo: null } : { tipo: 'func', cima: C.PD.NADA, baixo: C.PD.NADA };
+    if (i >= 8 && k === 'nome') cols[i] = e.target.value ? Object.assign({ tipo: 'timbre', cor: 2 }, c, { nome: e.target.value }) : null;   /* o banco 2: timbre ou vazio */
+    else if (k === 'tipo') cols[i] = e.target.value === 'timbre' ? { tipo: 'timbre', nome: 'WARM PAD', cor: 2 } : e.target.value === 'efeito' ? { tipo: 'efeito', cor: 1, cima: null, baixo: null } : { tipo: 'func', cima: C.PD.NADA, baixo: C.PD.NADA };
     else if (k === 'nome') c.nome = e.target.value;
     else c[k] = +e.target.value;
     if (tamanho(cols) > MAXB) return naoCabe(antes);   /* so guarda (e manda ao teclado) o que cabe */
@@ -1914,11 +1928,11 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
     const b = e.target.closest('[data-m]');
     if (!b) return;
     const antes = copia();
-    cols = resolve(C.BIBLIOTECA[+b.dataset.m].cols);
+    cols = C.norm(resolve(C.BIBLIOTECA[+b.dataset.m].cols).concat(antes.slice(8)));   /* (o banco 2 que voce montou fica) */
     if (tamanho(cols) > MAXB) return naoCabe(antes);
     aplica();
   });
-  $('#padrao').addEventListener('click', () => { const antes = copia(); cols = C.PADRAO(); if (tamanho(cols) > MAXB) return naoCabe(antes); aplica(); });
+  $('#padrao').addEventListener('click', () => { const antes = copia(); cols = C.norm(C.PADRAO()); if (tamanho(cols) > MAXB) return naoCabe(antes); aplica(); });
 
   /* Meus mapas: os mapas da pessoa, guardados neste navegador ({ nome, cols }), com exportar e importar em arquivo */
   const MK = 'smk37culto.meusmapas';
@@ -1932,7 +1946,7 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
   const nomeTim = (c) => c.tipo === 'efeito' ? [c.cima && c.cima.nome, c.baixo && c.baixo.nome].filter(Boolean).join(' / ') || 'efeitos' : c.nome;
   function mostraMeus() {
     $('#meus').innerHTML = meus.length ? meus.map((m, i) => '<div class="meu"><button data-u="' + i + '" title="' + esc(m.nome + ': ' + KB(tamanho(m.cols)) + ' de ' + KB(MAXB)) + '"><b>' + esc(m.nome) + '</b><small>' + KB(tamanho(m.cols)) + '</small><span class="tim">' +
-      m.cols.filter((c) => c.tipo !== 'func').map((c) => '<i style="border-color:' + B.CORES[c.cor | 0][1] + '">' + esc(nomeTim(c)) + '</i>').join('') + '</span></button>' +
+      m.cols.filter((c) => c && c.tipo !== 'func').map((c) => '<i style="border-color:' + B.CORES[c.cor | 0][1] + '">' + esc(nomeTim(c)) + '</i>').join('') + '</span></button>' +
       '<div class="acoes"><button data-ren="' + i + '">Renomear</button><button data-dup="' + i + '">Duplicar</button><button data-apa="' + i + '">Apagar</button></div></div>').join('')
       : '<p class="sub" style="margin:0">Nenhum ainda.</p>';
     editor();
@@ -1950,7 +1964,7 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
     const d = t.dataset;
     if (d.u !== undefined) {
       const antes = copia();
-      cols = JSON.parse(JSON.stringify(meus[+d.u].cols));
+      cols = C.norm(JSON.parse(JSON.stringify(meus[+d.u].cols)));
       if (tamanho(cols) > MAXB) return naoCabe(antes);
       return aplica();
     }
@@ -1981,7 +1995,7 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
     if (!f) return;
     try {
       const j = JSON.parse(await f.text()), lista = (j && j.mapas) || [];
-      const bons = lista.filter((m) => m && typeof m.nome === 'string' && Array.isArray(m.cols) && m.cols.length === 8);
+      const bons = lista.filter((m) => m && typeof m.nome === 'string' && Array.isArray(m.cols) && (m.cols.length === 8 || m.cols.length === 16) && m.cols.slice(0, 8).every((c) => c && c.tipo));
       if (!bons.length) return avisaMeus('Esse arquivo não tem mapas do SMK37 Culto.');
       for (const m of bons) { const i = meus.findIndex((x) => x.nome === m.nome); if (i >= 0) meus[i] = m; else meus.push(m); }
       guardaMeus();
