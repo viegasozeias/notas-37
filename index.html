@@ -160,7 +160,7 @@
 </head>
 <body>
 <header class="topo"><div>
-  <a class="logo" href="#tocar">SMK37 CULTO <small>base Stage 37 v1.2.2 · site 25/12 (1.2.2)</small></a>
+  <a class="logo" href="#tocar">SMK37 CULTO <small>base Stage 37 v1.2.2 · site 25/12 (bateria 5-8)</small></a>
   <nav id="abas"><a href="#tocar">Tocar</a><a href="#mapas">Mapas</a><a href="#instalar">Instalar</a><a href="#manual">Manual</a><a href="#novidades">Novidades</a><a href="#sobre">Sobre</a></nav>
 </div></header>
 <main>
@@ -349,7 +349,7 @@
   <section class="painel">
     <h2>Do SMK37 Culto (dezembro de 2026)</h2>
     <div class="lista">
-      <div><b>Banco 2 no editor</b>Abaixo das 8 colunas, mais 8 colunas de timbre ou de efeitos para o banco 2 dos pads (KNOB BANK + FADER BANK juntos no teclado). O botão Bateria no banco 2 põe o kit pronto com o que couber. Trocar de banco e tocar a bateria não mexe no timbre das teclas nem no fundo do HOLD. A memória conta os dois bancos; os mapas salvos continuam valendo, com o banco 2 vazio.</div>
+      <div><b>Banco 2 no editor</b>Abaixo das 8 colunas, mais 8 colunas de timbre ou de efeitos para o banco 2 dos pads (KNOB BANK + FADER BANK juntos no teclado). O botão Bateria no banco 2 põe o kit pronto nos pads 5 a 8 das duas linhas, com o que couber; os pads 1 a 4 ficam para timbres. Trocar de banco e tocar a bateria não mexe no timbre das teclas nem no fundo do HOLD. A memória conta os dois bancos; os mapas salvos continuam valendo, com o banco 2 vazio.</div>
       <div><b>Fundo com movimento</b>O fundo do HOLD não é mais uma nota reta: o brilho abre e fecha devagar, o volume respira, o som passeia entre os lados e um coro desafina de leve as cópias. O fader 1, no FADER BANK, regula o quanto (0 deixa parado).</div>
       <div><b>Troca de acorde sem desligar</b>Com o fundo tocando, um toque no PLAY e o novo acorde: o antigo segue até o novo entrar. Segurar o PLAY 1 s desliga.</div>
       <div><b>Pads de efeito</b>Uma coluna pode tocar áudios inteiros com um toque: o kit pronto (Kick, Clap, Wood, Tumbas, Tons, Boom, Swell e outros) ou um áudio seu. Tocar de novo recomeça o som, como um pad de bateria.</div>
@@ -1848,7 +1848,7 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
         ? efHtml(c)
         : '<label>Pad de cima<select data-k="cima">' + opFunc(c.cima) + '</select></label><label>Pad de baixo<select data-k="baixo">' + opFunc(c.baixo) + '</select></label>') +
       '</div>').join('') +
-      '<div class="b2tit"><b>Banco 2 dos pads</b> · mais 8 colunas de timbre ou de efeitos (bateria). No teclado, KNOB BANK + FADER BANK juntos trocam de banco; o que toca nas teclas e o fundo do HOLD continuam. A memória é a mesma dos dois bancos. <button id="bateria2">Bateria no banco 2</button> <button id="bateria2g" title="Põe todas as peças que couberem, mesmo que o firmware vá sem pendrive ou sem Bluetooth">Bateria maior</button></div>' +
+      '<div class="b2tit"><b>Banco 2 dos pads</b> · mais 8 colunas de timbre ou de efeitos (bateria). No teclado, KNOB BANK + FADER BANK juntos trocam de banco; o que toca nas teclas e o fundo do HOLD continuam. A memória é a mesma dos dois bancos. <button id="bateria2" title="Põe a bateria nos pads 5 a 8 das duas linhas do banco 2, só o que cabe com Bluetooth e pendrive">Bateria no banco 2</button> <button id="bateria2g" title="Põe todas as peças que couberem, mesmo que o firmware vá sem pendrive ou sem Bluetooth">Bateria maior</button></div>' +
       cols.slice(8).map((c, j) => '<div class="col' + (c ? '' : ' vazio') + '" data-i="' + (j + 8) + '"><b>Banco 2 · ' + (j + 1) + '</b>' +
         '<label>Tipo<select data-k="tipo2"><option value=""' + (c ? '' : ' selected') + '>Vazio</option><option value="timbre"' + (c && c.tipo === 'timbre' ? ' selected' : '') + '>Timbre</option><option value="efeito"' + (c && c.tipo === 'efeito' ? ' selected' : '') + '>Efeitos</option></select></label>' +
         (!c ? '' : c.tipo === 'efeito' ? efHtml(c) : '<label>Timbre<select data-k="nome">' + opTimbres(c.nome, j + 8) + '</select></label>' + coresDe(c)) + '</div>').join('');
@@ -1936,15 +1936,16 @@ const WASM_B64 = "AGFzbQEAAAAB5gEgYAN/f38AYAN/f38Bf2ADf35/AX5gAX8Bf2ACf38Bf2ADf3
   });
   /* a bateria do kit no banco 2: as pecas pela ordem de importancia, cada uma so se couber com Bluetooth e pendrive
    * (o resto fica de fora, e da para pôr na mao: a pagina diz qual versao do firmware vai) */
-  const PECAS_B2 = [['Kick 1', 0, 'cima'], ['Clap 1', 1, 'cima'], ['Wood 1', 1, 'baixo'], ['Sub Kick', 0, 'baixo'], ['Tumb 1', 2, 'cima'], ['Tumb 2', 2, 'baixo'],
-    ['Tom 1', 3, 'cima'], ['Tom 2', 3, 'baixo'], ['Tom 3', 4, 'cima'], ['Boom', 4, 'baixo'], ['Swell', 5, 'cima']];
-  const CORES_B2 = [1, 3, 2, 4, 6, 7];
+  /* nos 4 ultimos pads de cada linha do banco 2 (as colunas 5 a 8): 8 pecas; os pads 1 a 4 ficam para timbres */
+  const PECAS_B2 = [['Kick 1', 4, 'cima'], ['Clap 1', 5, 'cima'], ['Wood 1', 5, 'baixo'], ['Sub Kick', 4, 'baixo'], ['Tumb 1', 6, 'cima'], ['Tumb 2', 6, 'baixo'],
+    ['Tom 1', 7, 'cima'], ['Tom 2', 7, 'baixo']];
+  const CORES_B2 = [0, 0, 0, 0, 1, 3, 2, 4];
   function bateria2(lim) {
     const antes = copia(), fora = [];
-    for (let j = 8; j < 14; j++) if (cols[j] && cols[j].tipo === 'efeito') cols[j] = null;   /* recomeca a bateria; os timbres do banco 2 ficam */
+    for (let j = 8; j < 16; j++) if ((cols[j] && cols[j].tipo === 'efeito') || j >= 12) cols[j] = null;   /* recomeca a bateria nos pads 5 a 8; os timbres de 1 a 4 ficam */
     for (const [n, col, k] of PECAS_B2) {
       const i = 8 + col;
-      if (!KIT[n] || (cols[i] && cols[i].tipo !== 'efeito')) { fora.push(n); continue; }
+      if (!KIT[n]) { fora.push(n); continue; }
       const velho = cols[i];
       cols[i] = Object.assign({ tipo: 'efeito', cor: CORES_B2[col], cima: null, baixo: null }, velho || {});
       cols[i][k] = Object.assign({}, KIT[n]);
