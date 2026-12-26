@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Ficha de teste do Stage Elite</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171514);--ink:light-dark(#171514,#f4f0ec);--fraco:light-dark(#625b56,#b3aaa3);--linha:light-dark(#dcd6d1,#3d3835);--campo:light-dark(#f4f1ee,#242120);--lar:#ff6a1f;--ok:light-dark(#0b7a43,#4fd08c);--nao:light-dark(#c3221a,#ff8577)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+header{background:var(--lar);color:#171514;padding:26px 0 20px}
+.w{max-width:860px;margin:auto;padding-inline:16px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:800;margin:0 0 8px}
+header a{display:inline-block;color:#171514;font-weight:600;padding:10px 0;margin-top:-14px}
+header p{margin:0 0 14px;max-width:60ch}
+.barra{height:12px;background:#0003;display:flex;border-radius:6px;overflow:hidden}
+.barra i{display:block;height:100%}.barra .a{background:#171514}.barra .b{background:#fff}
+#conta{font-weight:600;margin:8px 0 0}
+button,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1.5px solid var(--ink);background:none;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--lar);outline-offset:2px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px 4px}
+.acoes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#aviso{min-height:24px;color:var(--fraco);margin:4px 0}
+.dica{background:var(--campo);padding:14px 16px;border-radius:8px;margin:8px 0 0}
+h2{font-size:24px;line-height:1.15;font-weight:800;margin:34px 0 4px}
+h2+p{margin:0 0 10px;color:var(--fraco)}
+.t{border-top:1px solid var(--linha)}
+.t>button{width:100%;border:0;border-radius:0;display:flex;gap:12px;align-items:center;text-align:left;padding:12px 0;font-size:17px}
+.t>button span:nth-child(2){flex:1}
+.m{flex:none;width:26px;height:26px;border:2px solid var(--fraco);border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;font-weight:800}
+.ok .m{background:var(--ok);border-color:var(--ok);color:var(--bg)}.nao .m{background:var(--nao);border-color:var(--nao);color:var(--bg)}
+.pula .m{border-style:dashed}
+.est{font-size:14px;color:var(--fraco);font-weight:400;flex:none}.nao .est{color:var(--nao)}.ok .est{color:var(--ok)}
+.corpo{padding:0 0 24px}
+svg{display:block;width:100%;height:auto}
+ol{padding-left:24px;margin:16px 0}li{margin:7px 0;padding-left:4px}
+b.k{box-shadow:0 0 0 1px #6b635e;margin-inline:1px;display:inline-block;background:#262322;color:#fff;border-radius:5px;padding:0 8px;font-size:14px;line-height:24px;font-weight:600;white-space:nowrap}
+.deve{border:2px solid var(--ink);border-radius:8px;padding:12px 16px}
+.deve strong{display:block;font-weight:800}.deve p{margin:2px 0 0}
+.lcd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:14px}
+.lcd code{background:#0b0e0d;color:#ff9c66;border-radius:4px;padding:3px 9px;font:600 14px/1.5 ui-monospace,Menlo,monospace}
+.obs{color:var(--fraco);margin:12px 0}
+.marca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 12px}
+.marca button{padding-inline:4px;min-height:52px}
+.marca [aria-pressed=true]{color:var(--bg);background:var(--ink)}
+.marca [data-r=ok][aria-pressed=true]{background:var(--ok);border-color:var(--ok)}.marca [data-r=nao][aria-pressed=true]{background:var(--nao);border-color:var(--nao)}
+label{font-weight:600;font-size:15px}
+textarea{width:100%;min-height:64px;margin-top:4px;background:var(--campo);border:1.5px solid var(--linha);border-radius:8px;padding:10px;font-size:16px;resize:vertical}
+footer{margin-top:40px;background:var(--campo);padding:24px 0 40px}
+footer p{max-width:66ch;margin:0 0 10px}
+[hidden]{display:none!important}
+@media(max-width:480px){.marca button{font-size:15px}.est{display:none}}
+</style></head><body>
+<header><div class="w"><a href="./">← Voltar ao app</a><h1>Ficha de teste do Stage Elite</h1>
+<p>Abra um teste, faça os passos no teclado e marque o resultado. O que está em laranja no desenho é o que você vai usar.</p>
+<p><b>Vale para:</b> base Stage 37 v1.2.2, site 26/12 (corte da bateria e PATCH). Se o seu teclado tem uma versão anterior, envie de novo pela aba Instalar antes de testar.</p>
+<div class="barra" id="barra"></div><p id="conta" role="status"></p></div></header>
+<main class="w">
+<div class="acoes"><button id="prox">Ir para o próximo</button><button id="falhas" aria-pressed="false">Só os que falharam</button><button id="copia">Copiar resultado</button><button id="zera">Recomeçar</button></div>
+<div id="cfz" class="dica" hidden>Apagar todas as marcas e anotações?<div class="acoes"><button id="zs">Apagar tudo</button><button id="zn">Cancelar</button></div></div>
+<p id="aviso" role="status"></p>
+<div class="dica"><b>Se o som ficar preso, aperte</b> <b class="k">FX</b>. Ele corta tudo. Se algo sair diferente do esperado, tire uma foto da tela antes de desligar o teclado. As mensagens da tela ficam pouco mais de 1 segundo.</div>
+<div id="lista"></div>
+</main>
+<footer><div class="w"><p><b>O que depende do seu mapa.</b> A ficha considera um mapa sem órgão e sem Rhodes, com Bluetooth, sem pendrive e com a bateria no banco 2. Se o seu for diferente, use Pular no que não existir. SEQ REC não tem função.</p>
+<p>As marcas e anotações ficam só neste navegador, neste aparelho. Ninguém mais vê. Para levar a outro lugar, use Copiar resultado. O desenho segue o do simulador; no aparelho, guie-se pelo nome do botão.</p></div></footer>
+<script>
+{
+const S=[
+['Ligar e conferir','Deixe a caixa em volume baixo para começar.',[
+ ['liga','O teclado liga com o Stage Elite',['tela'],['Desligue e ligue o teclado, sem o pé no pedal.','Espere passar a imagem de abertura.'],'No alto da tela aparece STAGE ELITE em laranja, com o nome do timbre logo abaixo.',['STAGE ELITE'],'A imagem de abertura continua sendo a do Stage 37, como crédito.'],
+ ['master','Volume geral',['k8'],['Segure um acorde.','Gire o [KNOB 8] para um lado e para o outro.'],'O volume do som todo sobe e desce. A tela mostra os knobs 5 a 8, com MASTER no último, e volta sozinha depois de 8 segundos.'],
+]],
+['Timbres e camada','A camada é um segundo som somado ao primeiro. Na tela ela aparece como LAYER.',[
+ ['timbre','Escolher o timbre',['pt'],['Aperte cada pad da fileira de cima, um por vez.','Toque algumas notas em cada um.'],'O nome na tela muda, o som muda e a luz do pad escolhido fica mais forte que as outras.'],
+ ['preso','Trocar de timbre com o acorde seguro',['pt','n0-36'],['Segure um acorde.','Sem soltar, aperte outro pad de cima.','Solte e toque de novo.'],'O acorde que estava seguro continua no som antigo, sem corte. As notas novas já saem no timbre novo.'],
+ ['camada','Ligar e desligar a camada',['pt1','pb'],['Escolha um timbre em cima.','Aperte um pad de baixo, de outra coluna.','Toque: devem soar os dois sons.','Aperte o mesmo pad de baixo de novo.'],'A camada entra com o nome dela no quadro do meio da tela. No segundo toque ela sai.',['LAYER ESCOLHA OUTRO TIMBRE'],'Essa mensagem só aparece se você apertar o pad de baixo da mesma coluna do timbre de cima. É normal.'],
+]],
+['Volumes, reverb e ajustes salvos','Ao trocar de timbre, o volume segue o fader 1. O reverb continua sendo o de cada timbre.',[
+ ['f12','Volume do timbre e da camada',['f1','f2'],['Ligue uma camada.','Segure um acorde e mexa no [FADER 1].','Depois mexa no [FADER 2].'],'O fader 1 muda só o timbre de cima. O fader 2 muda só a camada.',['VOLUME 1','VOLUME LAYER']],
+ ['f34','Reverb do timbre e da camada',['f3','f4'],['Deixe o HOLD desligado e uma camada ligada.','Toque notas curtas e suba o [FADER 3].','Depois suba o [FADER 4].'],'O fader 3 muda o reverb do timbre. O fader 4 muda o da camada.',['REVERB 1','REVERB LAYER']],
+ ['volfader','O volume segue o fader ao trocar de timbre',['f1','pt'],['Deixe o [FADER 1] na metade e toque.','Aperte outro pad de cima e toque, sem mexer no fader.','Baixe bem o [FADER 1], troque de timbre de novo e toque.'],'O timbre novo já entra no volume em que o fader 1 está, sem pular quando você mexe nele.',0,'Alguns timbres são naturalmente mais fortes que outros. O que não pode é o volume voltar sozinho para alto com o fader baixo.'],
+ ['volliga','O volume ao ligar o teclado',['f1','pt'],['Ajuste o volume, espere 5 segundos em silêncio e desligue.','Com o teclado desligado, mude o [FADER 1] de lugar.','Ligue, toque e depois troque de timbre.'],'Ao ligar, vale o volume de antes. Na primeira troca de timbre, passa a valer a posição do fader.'],
+ ['salva2','Salvar os ajustes de um timbre',['pt1','k1','f3'],['Escolha um timbre, mude bastante o [KNOB 1] e o [FADER 3].','Segure o pad dele, na fileira de cima, por 3 segundos.','Vá para outro timbre e volte.'],'O brilho e o reverb voltam como você salvou.',['TIMBRE AJUSTES SALVOS'],'Ficam salvos o reverb, a oitava e os knobs 1 a 4. O volume não: ele segue o fader 1.'],
+ ['fabrica','Voltar o timbre ao padrão de fábrica',['esq','dir'],['No timbre que você salvou, segure [◀] e [▶] juntos por 3 segundos.'],'Volume, reverb, oitava e knobs 1 a 4 voltam ao padrão. O que estava salvo nesse timbre é apagado. O volume segue o fader de novo na próxima troca de timbre.',['TIMBRE PADRÃO DE FÁBRICA']],
+]],
+['Knobs, oitava e rodas','Para desfazer o que mexer nos knobs 1 a 4, segure ◀ e ▶ por 3 segundos.',[
+ ['k14','Brilho, ataque, release e efeito',['k1','k2','k3','k4'],['Confira que [KNOB BANK] está apagado.','Tocando, gire o [KNOB 1]: brilho.','Gire o [KNOB 2]: a nota entra mais devagar.','Gire o [KNOB 3]: a nota demora mais para sumir.','Gire o [KNOB 4]: efeito.'],'Cada knob muda o som e o número dele na tela. Os nomes são CUTOFF, ATAQUE, RELEASE e o nome do efeito.',0,'Alguns timbres não têm efeito. Neles o knob 4 aparece apagado na tela.'],
+ ['k57','Sala, toque e tom',['k5','k6','k7'],['Gire o [KNOB 5] e ouça o tamanho da sala do reverb.','Gire o [KNOB 6] e toque forte e fraco.','Gire o [KNOB 7] dois passos para a direita e toque.','Volte o [KNOB 7] para 0.'],'O knob 6 passa por LEV, NOR, PES e FIX. O knob 7 sobe a afinação meio tom por passo, e TOM aparece no alto da tela até voltar a 0.'],
+ ['kbank','Knobs na camada',['kb','k1','k2','k3','k4'],['Ligue uma camada.','Aperte [KNOB BANK]. A luz acende.','Segure um acorde e gire o [KNOB 1].'],'O brilho muda só na camada.',['KNOBS: BANCO B LAYER + EQ'],'Sem camada, os knobs 1 a 4 ficam parados neste banco.'],
+ ['eq','Grave, médio e agudo',['kb','k5','k6','k7'],['Com [KNOB BANK] aceso, segure um acorde.','Gire o [KNOB 5] (grave), o [KNOB 6] (médio) e o [KNOB 7] (agudo).','Deixe os três em 0 e aperte [KNOB BANK] para apagar.'],'O som todo muda, e a tela mostra de −12 a +12 em cada um.',['KNOBS: BANCO A O TIMBRE']],
+ ['fix58','Deixar os knobs 5 a 8 na tela',['fb'],['Com o HOLD desligado, aperte [FADER BANK].','Aperte de novo para voltar.'],'A luz acende e a tela fica mostrando os knobs 5 a 8. No segundo toque, volta para 1 a 4.',['KNOBS NA TELA 5 A 8','KNOBS NA TELA 1 A 4']],
+ ['oit','Oitava',['om','oM','kb'],['Aperte [OCTAVE +] e toque. Depois [OCTAVE −] para voltar.','Ligue uma camada, acenda [KNOB BANK] e aperte [OCTAVE +].','Volte a oitava da camada e apague [KNOB BANK].'],'Com KNOB BANK apagado, muda a oitava do timbre. Aceso, muda só a da camada. O botão de oitava fica aceso enquanto ela não estiver em 0.',['OITAVA DO TIMBRE +1','OITAVA DO LAYER +1'],'Vai de −2 a +2 e vale para as próximas notas. Sem camada, em vez da mensagem aparece OIT +1 no alto da tela.'],
+ ['rodas','Pitch e Mod',['pitch','mod'],['Segure uma nota e mova [PITCH] para cima e para baixo. Solte.','Segure uma nota e suba [MOD]. Depois desça.'],'Pitch entorta a nota até um tom e volta ao meio. Mod põe vibrato. Com as rodas paradas, a afinação fica certa.'],
+]],
+['Pedal de sustain','A versão 1.2.2 corrigiu o pedal que trocava timbre e mexia em volume.',[
+ ['ped','O pedal segura as notas',['n0-36'],['Ligue o teclado com o pedal conectado e solto.','Toque um acorde, pise e solte as teclas.','Solte o pedal.'],'O som continua enquanto você pisa e para quando você solta. No piano, ele vai sumindo aos poucos, como num piano de verdade.',0,'Se estiver ao contrário, aperte GLOBE e gire o KNOB 7 até PEDAL mostrar NORMAL ou INVERTIDO. GLOBE de novo sai.'],
+ ['pednada','O pedal não mexe em mais nada',['tela','f1','f2','f3','f4'],['Anote o timbre e ligue uma camada.','Pise e solte umas 20 vezes, tocando e sem tocar.','Olhe a tela o tempo todo.'],'Nenhum timbre troca, nenhuma mensagem de VOLUME ou REVERB aparece e a afinação não muda.',0,'Se falhar, anote o que mudou e a marca do pedal.'],
+]],
+['HOLD, o fundo contínuo','Função nossa, no botão PLAY. Use um pad ou cordas na camada, porque o som do piano some sozinho.',[
+ ['hsem','Aviso quando falta a camada',['play'],['Desligue a camada.','Aperte [PLAY].'],'O HOLD não liga e a tela avisa.',['HOLD LIGUE UMA CAMADA ANTES']],
+ ['hliga','Ligar o fundo',['pb','play','n12-23'],['Escolha o piano em cima e um pad ou cordas na camada.','Aperte [PLAY]. A luz pisca.','Toque um acorde e solte todas as teclas.'],'A luz do PLAY fica acesa e a camada continua soando sozinha. HOLD aparece no quadro da camada.',['HOLD TOQUE O ACORDE']],
+ ['hcima','Tocar por cima',['n12-36','pt'],['Com o fundo soando, toque uma melodia.','Troque o timbre de cima e continue tocando.'],'O fundo não corta nem muda de som.'],
+ ['htroca','Trocar o acorde sem desligar',['play','n12-23'],['Com o fundo soando e a camada ligada, dê um toque rápido no [PLAY]. A luz pisca.','Toque o novo acorde e solte.'],'O acorde antigo continua até o novo entrar e depois some devagar, sem buraco.',['HOLD TOQUE O NOVO ACORDE'],'Também dá para segurar o novo acorde e dar o toque no PLAY. Aí a tela diz TROCANDO O ACORDE.'],
+ ['hvol','Volume do fundo',['f4'],['Com o fundo soando, mexa no [FADER 4].'],'Só o fundo sobe e desce.',['VOLUME FUNDO'],'Com o HOLD ligado, o fader 4 deixa de ser o reverb da camada.'],
+ ['hfb','Movimento, reverb e brilho do fundo',['fb','f1','f2','f3'],['Com o fundo soando, aperte [FADER BANK]. A luz acende.','Mexa no [FADER 1] (movimento), no [FADER 2] (reverb) e no [FADER 3] (brilho).','Aperte [FADER BANK] de novo.'],'Cada fader muda só o fundo. Com o movimento em 0 o som fica parado. No fim, os faders voltam para os timbres.',['FADERS EDITANDO O FUNDO','MOVIMENTO FUNDO','REVERB FUNDO','BRILHO FUNDO','FADERS TIMBRES DE CIMA'],'O movimento é lento. Espere uns 10 segundos para perceber a diferença.'],
+ ['hdes','Desligar o fundo',['play'],['Segure o [PLAY] por 1 segundo.'],'O fundo some devagar e a luz do PLAY apaga.',['HOLD FUNDO DESLIGADO']],
+ ['hfx','Cortar tudo com FX',['play','fx'],['Ligue o fundo outra vez.','Aperte [FX].'],'Todo o som para na hora e o HOLD desliga.',['PÂNICO TODAS AS NOTAS CORTADAS']],
+]],
+['Mão esquerda','Função nossa, dentro do CHORD. Deixe SCALE apagado antes de começar.',[
+ ['mliga','Escolher o modo MÃO ESQ.',['chord','k3'],['Segure [CHORD] por 3 segundos, até abrir a tela ESCALA E ACORDE.','Gire o [KNOB 3] para a direita até o fim: MÃO ESQ.','Dê um toque no [CHORD] para sair.'],'A tela fecha e a luz do CHORD continua acesa.',['ACORDE MÃO ESQ.'],'Se o knob 3 mostrar “o da escala”, aperte SCALE para apagar e gire de novo.'],
+ ['mtoca','Tocar com a mão esquerda',['n0-11'],['Toque uma tecla por vez na primeira oitava, de C3 a B3.'],'Cada tecla soa três notas: a tônica, a quinta e a oitava.'],
+ ['mdir','Tocar com a mão direita',['n12-36'],['Toque do C4 para cima.'],'Cada tecla soa uma nota só, uma oitava acima do normal. O C4 soa como C5.'],
+ ['mhold','Fundo com um dedo só',['chord','play','n0-11'],['Com a camada ligada e CHORD aceso, aperte [PLAY].','Toque e solte uma tecla entre C3 e B3.'],'O fundo fica com a tônica, a quinta e a oitava.',0,'Para desligar o fundo, segure PLAY por 1 segundo.'],
+ ['mdes','Ligar e desligar rápido',['chord'],['Dê um toque no [CHORD] para apagar e toque.','Dê outro toque para acender.'],'Apagado, o teclado toca normal. Aceso, volta em MÃO ESQ., sem precisar escolher de novo.',['ACORDE DESLIGADO']],
+]],
+['Banco 2 e bateria','Função nossa. A lista abaixo é a do botão Bateria sem pendrive, na aba Mapas.',[
+ ['b2','Ir para o banco 2',['kb','fb'],['Toque algumas notas.','Aperte [KNOB BANK] e [FADER BANK] juntos.','Toque as mesmas notas.'],'O alto da tela mostra BANCO 2 e as luzes dos pads mudam. O timbre das teclas continua o mesmo.',['PADS BANCO 2']],
+ ['bat','Tocar a bateria',['pt5','pt6','pt7','pb5','pb6'],['No banco 2, pad 5: Kick em cima, Sub Kick embaixo.','Pad 6: Clap em cima, Wood embaixo.','Pad 7: Tumb 1 em cima.'],'Cada pad toca a peça certa, e a luz fica forte enquanto o som dura.',0,'Os pads 1 a 4 e o 7 de baixo ficam apagados e não tocam nada, a não ser que você tenha posto algo neles.'],
+ ['batrap','Bater rápido no mesmo pad',['pt5','pt6'],['Bata várias vezes seguidas no Kick e no Clap.'],'O som recomeça a cada batida, sem falhar.',0,'A força da batida não muda o volume da bateria.'],
+ ['batcorta','Cortar a bateria',['pt8','pb5'],['Ligue o fundo no HOLD antes, no banco 1, e volte ao banco 2.','Segure um acorde e toque o Sub Kick, que é o som mais longo.','Logo em seguida, aperte o pad 8 de cima.'],'Só a bateria para. As teclas e o fundo do HOLD continuam.',['EFEITOS CORTADOS']],
+ ['batvol','Volume da bateria',['pb8','pt5'],['Toque o Kick.','Aperte o pad 8 de baixo e toque o Kick de novo.','Repita até voltar ao 100.'],'A bateria passa por 100, 70 e 45, e só ela muda de volume.',['VOLUME EFEITOS 70','VOLUME EFEITOS 45','VOLUME EFEITOS 100'],'O [KNOB 8] muda o volume de tudo, bateria também. Ao ligar o teclado, a bateria volta para 100.'],
+ ['bathold','Bateria com o fundo soando',['play','kb','fb','pt5','pt6'],['Volte ao banco 1, ligue o HOLD e toque um acorde.','Aperte [KNOB BANK] e [FADER BANK] juntos.','Toque a bateria e uma melodia por cima.'],'O fundo e o timbre das teclas continuam sem corte e sem estalo.'],
+ ['b1','Voltar ao banco 1',['kb','fb'],['Aperte [KNOB BANK] e [FADER BANK] juntos de novo.'],'BANCO 2 some da tela e os pads voltam a escolher timbres.',['PADS BANCO 1']],
+]],
+['Escala, acorde, arpejo e repetição','Funções do Stage 37. Um toque liga ou desliga. Segurar 3 segundos abre os ajustes.',[
+ ['esc','Escala',['scale','n24-35'],['Dê um toque no [SCALE].','Segure [SCALE] e aperte uma tecla de C5 a B5 para escolher o tom.','Toque teclas fora desse tom.','Dê um toque no [SCALE] para apagar.'],'As teclas fora da escala tocam a nota vizinha de baixo, então nada soa fora do tom.',['ESCALA C MAIOR'],'O tom e o tipo de escala na mensagem são os que estiverem escolhidos. Nos ajustes, o knob 1 muda o tom e o knob 2 muda a escala.'],
+ ['aco','Acorde com uma tecla',['chord','k3','k4'],['Com SCALE apagado, segure [CHORD] por 3 segundos.','Gire o [KNOB 3] até MAIOR e o [KNOB 4] até TRÍADE.','Toque uma tecla só.','Volte o [KNOB 3] para MÃO ESQ. e dê um toque no [CHORD] para sair.'],'Uma tecla toca o acorde maior inteiro.',0,'Há também MENOR, DOMINANTE, DIMINUTO, AUMENTADO e SUS4. O knob 4 vai da tríade à 13ª.'],
+ ['arp','Arpejador',['arp'],['Apague [CHORD] e dê um toque no [ARP].','Segure um acorde.','Segure [ARP] por 3 segundos e gire o [KNOB 1] para mudar o andamento.','Dê um toque no [ARP] para sair e outro para desligar.'],'As notas do acorde tocam uma por vez, no andamento da tela.',['ARPEJADOR 120 BPM · 1/8'],'Os números da mensagem são os que estiverem ajustados.'],
+ ['nr','Note Repeat',['nr','arp'],['Dê um toque no [NOTE REPEAT] e segure um acorde.','Com ele ligado, dê um toque no [ARP].','Desligue o [ARP].'],'O acorde inteiro se repete no ritmo. Ao ligar o ARP, a luz do NOTE REPEAT apaga, porque só um funciona por vez.',['REPETIR 120 BPM · 1/16'],'Os números da mensagem são os que estiverem ajustados.'],
+]],
+['Ajustes, computador e Bluetooth','O modo controlador usa o teclado para comandar outro aparelho.',[
+ ['globe','Tela de ajustes',['globe','dir','k6','k7','k8'],['Dê um toque no [GLOBE].','Aperte [▶] para ver os knobs 5 a 8.','Dê outro toque no [GLOBE].'],'A tela AJUSTES abre com os canais. Depois do ▶ aparecem PEDAL e VELOCITY. No segundo toque ela fecha.'],
+ ['patch2','Modo controlador',['patch'],['Aperte [PATCH] e toque.','Aperte [PATCH] de novo e toque.'],'A tela mostra CONTROLADOR e o som interno para. No segundo toque, o som interno volta.',['ELITE · CONTROLADOR']],
+ ['patchhold','PATCH com o HOLD ligado',['play','patch','pb'],['Com o fundo do HOLD soando, aperte [PATCH].','Aperte [PATCH] de novo.','Aperte [PLAY], toque um acorde e solte.'],'O PATCH desliga o fundo e a luz do PLAY apaga. Depois o HOLD liga de novo e segura o acorde normalmente.'],
+ ['usb','Tocar um programa no computador',['patch'],['Ligue o cabo USB no computador e abra um programa de música.','Aperte [PATCH], toque teclas, pads e mexa nos knobs e faders.','Aperte [PATCH] para voltar.'],'O programa recebe as notas e os movimentos. A tela mostra o último controle que você mexeu.',0,'Se não tiver computador por perto, use Pular.'],
+ ['bt','Bluetooth',['patch','bt'],['Aperte [PATCH].','Segure [BT] por 1 segundo. A luz pisca.','No celular ou computador, conecte por um aplicativo de Bluetooth MIDI.','Segure [BT] para desligar e aperte [PATCH].'],'A luz do BT fica acesa quando conecta e o aplicativo recebe as notas.',['BLUETOOTH LIGADO: STAGE 37','BLUETOOTH CONECTADO'],'É Bluetooth para mandar notas MIDI. Ele não manda o som para uma caixa. Fora do modo controlador a tela diz APERTE PATCH ANTES.'],
+ ['seq','Aviso do pendrive',['seq'],['Fora do modo controlador, aperte [SEQ].'],'A tela avisa que essa parte não foi instalada.',['PENDRIVE NÃO INSTALADO'],'Se abrir uma tela de músicas, a versão com pendrive foi instalada. Anote isso.'],
+]],
+['Para fechar','',[
+ ['mem','O teclado lembra dos ajustes',['tela'],['Escolha um timbre, uma camada e um volume.','Pare de tocar e espere 5 segundos em silêncio.','Desligue e ligue de novo.'],'Timbre, camada e volumes voltam como estavam. HOLD, CHORD, SCALE, ARP e NOTE REPEAT voltam desligados.'],
+ ['ensaio','Dez minutos como no culto',['play','fb','f4','pt','pb'],['Toque uma música inteira com piano, camada e fundo no HOLD.','Troque acordes do fundo e use o pedal.','Entre com a bateria do banco 2.'],'Nada trava, estala, corta ou fica preso.',0,'Se algo acontecer, anote o timbre, a camada e o que você estava apertando.'],
+]],
+];
+const T=S.flatMap(s=>s[2]),$=i=>document.getElementById(i),LS='ficha-stage-elite-site',N={ok:'Funcionou',nao:'Falhou',pula:'Pulado'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rico=s=>esc(s).replace(/\[([^\]]+)\]/g,'<b class="k">$1</b>');
+let M={},aberto='',so=false;
+try{M=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
+const r=i=>(M[i]&&M[i].r)||'',nota=i=>(M[i]&&M[i].nota)||'';
+
+function painel(h){
+ const on=k=>h.includes(k)||(/^p[tb]\d/.test(k)&&h.includes(k.slice(0,2))),L='#ff6a1f',o=[];
+ const box=(x,y,w,a,k,t,f='#2a2625',c='#fff')=>o.push(`<rect x="${x}" y="${y}" width="${w}" height="${a}" rx="5" fill="${on(k)?L:f}"/>`+(t?`<text x="${x+w/2}" y="${y+a/2+5}" fill="${on(k)?'#171514':c}" font-size="${t.length>5?11.5:14}">${t}</text>`:''));
+ o.push('<rect width="1140" height="440" rx="16" fill="#efebe7"/><rect y="424" width="1140" height="16" rx="8" fill="#cfc8c2"/>');
+ [['pitch',24],['mod',68]].forEach(([k,x])=>{box(x,40,36,116,k,'','#2a2625');o.push(`<rect x="${x+4}" y="${k=='mod'?142:95}" width="28" height="7" rx="3" fill="#fff"/><text x="${x+18}" y="30" fill="#171514">${k.toUpperCase()}</text>`)});
+ o.push(`<rect x="124" y="18" width="176" height="150" rx="8" fill="#0b0e0d" stroke="${on('tela')?L:'#0b0e0d'}" stroke-width="8"/><text x="212" y="52" fill="#ff9c66">STAGE ELITE</text><rect x="142" y="68" width="140" height="42" rx="5" fill="#2b302d"/><rect x="142" y="118" width="140" height="26" rx="5" fill="#2b302d"/>`);
+ [['kb','KNOB BANK'],['fb','FADER BANK'],['esq','◀'],['dir','▶'],['om','OCTAVE −'],['oM','OCTAVE +']].forEach(([k,t],i)=>box(124+(i%2)*90,180+(i>>1)*30,86,26,k,t));
+ for(let i=0;i<8;i++){const x=316+i*71;
+  o.push(`<circle cx="${x+31}" cy="42" r="22" fill="${on('k'+(i+1))?L:'#2a2625'}"/><path d="M${x+31} 24v14" stroke="#fff" stroke-width="4"/><text x="${x+31}" y="84" fill="#171514">${i+1}</text>`);
+  box(x,96,62,56,'pt'+(i+1),String(i+1),'#fbfaf8','#171514');box(x,160,62,56,'pb'+(i+1),String(i+1),'#fbfaf8','#171514')}
+ for(let i=0;i<4;i++){const x=918+i*56,k='f'+(i+1);o.push(`<rect x="${x-3}" y="34" width="6" height="96" rx="3" fill="#2a2625"/><rect x="${x-18}" y="${[44,64,88,88][i]}" width="36" height="20" rx="4" fill="${on(k)?L:'#2a2625'}"/><text x="${x}" y="26" fill="#171514">${i+1}</text>`)}
+ [['arp','ARP'],['nr','NOTE R.'],['scale','SCALE'],['chord','CHORD'],['globe','GLOBE'],['bt','BT'],['patch','PATCH'],['stop','STOP'],['fx','FX'],['seq','SEQ'],['play','PLAY'],['rec','REC']].forEach(([k,t],i)=>box(892+(i%6)*39.5,150+(i>5?44:0),37,40,k,''));
+ [['ARP','NOTE','SCALE','CHORD','GLOBE','BT'],['PATCH','STOP','FX','SEQ','PLAY','REC']].forEach((l,j)=>l.forEach((t,i)=>o.push(`<text x="${910.5+i*39.5}" y="${174+j*44}" font-size="9.5" fill="${on([['arp','nr','scale','chord','globe','bt'],['patch','stop','fx','seq','play','rec']][j][i])?'#171514':'#fff'}">${t}</text>`)));
+ const f=(h.find(k=>/^n\d/.test(k))||'').match(/\d+/g),d=n=>f&&n>=+f[0]&&n<=+f[1],B=[0,2,4,5,7,9,11],W=1106/22;
+ for(let i=0;i<22;i++){const n=12*(i/7|0)+B[i%7];o.push(`<rect x="${17+i*W}" y="284" width="${W-1.5}" height="138" rx="4" fill="${d(n)?'#ffb58d':'#fff'}" stroke="#a59d96"/>`);if(i%7==0)o.push(`<text x="${17+i*W+W/2}" y="412" fill="#171514">C${3+i/7}</text>`)}
+ for(let i=0;i<21;i++)if(![2,6].includes(i%7)){const n=12*(i/7|0)+B[i%7]+1;o.push(`<rect x="${17+(i+1)*W-15}" y="284" width="30" height="84" rx="3" fill="${d(n)?L:'#1d1a19'}"/>`)}
+ return `<svg viewBox="0 0 1140 440" role="img" aria-label="Desenho do painel do SMK-37 com os controles deste teste em laranja" font-family="system-ui,sans-serif" font-size="14" font-weight="600" text-anchor="middle">${o.join('')}</svg>`}
+
+function corpo(t){const[i,,h,p,d,l,ob]=t;return `<div class="corpo" id="c-${i}">${painel(h)}<ol>${p.map(x=>`<li>${rico(x)}</li>`).join('')}</ol>
+<div class="deve"><strong>O que deve acontecer</strong><p>${rico(d)}</p>${l?`<div class="lcd">Na tela: ${l.map(x=>`<code>${esc(x)}</code>`).join('')}</div>`:''}</div>
+${ob?`<p class="obs">${rico(ob)}</p>`:''}
+<div class="marca">${[['ok','Funcionou'],['nao','Não funcionou'],['pula','Pular']].map(([k,n])=>`<button data-r="${k}" data-i="${i}" aria-pressed="${r(i)==k}">${n}</button>`).join('')}</div>
+<label for="n-${i}">Anotação</label><textarea id="n-${i}" data-n="${i}" placeholder="O que aconteceu de diferente">${esc(nota(i))}</textarea></div>`}
+function resumo(){const c=k=>T.filter(t=>r(t[0])==k).length,a=c('ok'),b=c('nao'),p=c('pula');
+ $('barra').innerHTML=`<i class="a" style="width:${(a+p)/T.length*100}%"></i><i class="b" style="width:${b/T.length*100}%"></i>`;
+ $('conta').textContent=`${a+b+p} de ${T.length} testes feitos: ${a} ${a==1?'funcionou':'funcionaram'}, ${b} ${b==1?'falhou':'falharam'}, ${p} ${p==1?'pulado':'pulados'}.`}
+function pinta(){resumo();
+ const h=S.map(([n,p,ts])=>{const v=ts.filter(t=>!so||r(t[0])=='nao');return v.length?`<section><h2>${n}</h2><p>${p}</p>${v.map(t=>{const k=r(t[0]);return `<div class="t ${k}" id="t-${t[0]}"><button data-a="${t[0]}" aria-expanded="${aberto==t[0]}"><span class="m" aria-hidden="true">${{ok:'✓',nao:'×'}[k]||''}</span><span>${t[1]}</span><span class="est">${N[k]||''}</span></button>${aberto==t[0]?corpo(t):''}</div>`}).join('')}</section>`:''}).join('');
+ $('lista').innerHTML=h||'<p>Nenhum teste falhou até agora.</p>'}
+function rola(i){const e=$('t-'+i);if(e)e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function guarda(i,x){M[i]={r:r(i),nota:nota(i),...x,em:Date.now()};try{localStorage.setItem(LS,JSON.stringify(M))}catch(e){}}
+const prox=d=>{const a=T.findIndex(t=>t[0]==d);return [...T.slice(a+1),...T.slice(0,a+1)].find(t=>!r(t[0]))};
+function vai(t){if(!t){aberto='';pinta();$('aviso').textContent='Ficha completa. Use Copiar resultado para guardar.';scrollTo(0,0);return}so=false;$('falhas').setAttribute('aria-pressed',false);aberto=t[0];pinta();rola(aberto)}
+$('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.a){aberto=aberto==b.dataset.a?'':b.dataset.a;const f=b.dataset.a;pinta();rola(f);document.querySelector(`[data-a="${f}"]`).focus({preventScroll:true})}
+ else if(b.dataset.r){const i=b.dataset.i,k=b.dataset.r,mesmo=r(i)==k;guarda(i,{r:mesmo?'':k});
+  if(mesmo||k=='nao'){pinta();if(!mesmo){const n=$('n-'+i);if(n)n.focus({preventScroll:true})}}else if(so)pinta();else vai(prox(i))}});
+$('lista').addEventListener('input',e=>{const i=e.target.dataset.n;if(!i)return;const v=e.target.value;M[i]={r:r(i),nota:v,em:Date.now()};try{localStorage.setItem(LS,JSON.stringify(M))}catch(e){}});
+$('prox').onclick=()=>vai(prox(aberto));
+$('falhas').onclick=()=>{so=!so;$('falhas').setAttribute('aria-pressed',so);aberto='';pinta()};
+$('copia').onclick=async()=>{const tx='Ficha de teste do Stage Elite\n'+$('conta').textContent+'\n'+S.map(([n,,ts])=>{const v=ts.filter(t=>r(t[0])||nota(t[0]));return v.length?'\n'+n+'\n'+v.map(t=>`- ${t[1]}: ${N[r(t[0])]||'sem marca'}${nota(t[0])?' ('+nota(t[0])+')':''}`).join('\n'):''}).join('\n');
+ try{await navigator.clipboard.writeText(tx);$('aviso').textContent='Resultado copiado.'}catch(e){$('aviso').textContent='O navegador não deixou copiar.'}};
+$('zera').onclick=()=>{$('cfz').hidden=false;$('zs').focus()};$('zn').onclick=()=>{$('cfz').hidden=true};
+$('zs').onclick=()=>{$('cfz').hidden=true;Object.keys(M).forEach(i=>guarda(i,{r:'',nota:''}));aberto=T[0][0];pinta();$('aviso').textContent='Ficha limpa.'};
+aberto=(T.find(t=>!r(t[0]))||[''])[0];pinta();
+}
+</script></body></html>
