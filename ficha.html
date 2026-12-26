@@ -57,7 +57,7 @@ footer p{max-width:66ch;margin:0 0 10px}
 </style></head><body>
 <header><div class="w"><a href="./">← Voltar ao app</a><h1>Ficha de teste do Stage Elite</h1>
 <p>Abra um teste, faça os passos no teclado e marque o resultado. O que está em laranja no desenho é o que você vai usar.</p>
-<p><b>Vale para:</b> base Stage 37 v1.2.2, site 26/12 (sem a mão esquerda). Se o seu teclado tem uma versão anterior, envie de novo pela aba Instalar antes de testar.</p>
+<p><b>Vale para:</b> base Stage 37 v1.2.2, site 26/12 (cor de cada pad). Se o seu teclado tem uma versão anterior, envie de novo pela aba Instalar antes de testar.</p>
 <div class="barra" id="barra"></div><p id="conta" role="status"></p></div></header>
 <main class="w">
 <div class="acoes"><button id="prox">Ir para o próximo</button><button id="falhas" aria-pressed="false">Só os que falharam</button><button id="copia">Copiar resultado</button><button id="zera">Recomeçar</button></div>
@@ -119,6 +119,7 @@ const S=[
  ['batrap','Bater rápido no mesmo pad',['pt5','pt6'],['Bata várias vezes seguidas no Kick e no Clap.'],'O som recomeça a cada batida, sem falhar.',0,'A força da batida não muda o volume da bateria.'],
  ['batcorta','Cortar a bateria',['pt8','pb5'],['Ligue o fundo no HOLD antes, no banco 1, e volte ao banco 2.','Segure um acorde e toque o Sub Kick, que é o som mais longo.','Logo em seguida, aperte o pad 8 de cima.'],'Só a bateria para. As teclas e o fundo do HOLD continuam.',['EFEITOS CORTADOS']],
  ['batvol','Volume da bateria',['pb8','pt5'],['Toque o Kick.','Aperte o pad 8 de baixo e toque o Kick de novo.','Repita até voltar ao 100.'],'A bateria passa por 100, 70 e 45, e só ela muda de volume.',['VOLUME EFEITOS 70','VOLUME EFEITOS 45','VOLUME EFEITOS 100'],'O [KNOB 8] muda o volume de tudo, bateria também. Ao ligar o teclado, a bateria volta para 100.'],
+ ['batcor','Cor de cada pad da bateria',['kb','fb','pt5','pb5'],['No app, aba Mapas, banco 2, coluna 5: escolha azul no pad de cima e rosa no de baixo.','Envie de novo pela aba Instalar.','No teclado, vá ao banco 2 com [KNOB BANK] e [FADER BANK] juntos.','Toque os dois pads 5.'],'O pad de cima fica azul e o de baixo fica rosa: luz fraca parado, luz forte enquanto o som toca.',0,'As colunas de funções também têm uma cor por pad. O botão · deixa a cor normal da função.'],
  ['bathold','Bateria com o fundo soando',['play','kb','fb','pt5','pt6'],['Volte ao banco 1, ligue o HOLD e toque um acorde.','Aperte [KNOB BANK] e [FADER BANK] juntos.','Toque a bateria e uma melodia por cima.'],'O fundo e o timbre das teclas continuam sem corte e sem estalo.'],
  ['b1','Voltar ao banco 1',['kb','fb'],['Aperte [KNOB BANK] e [FADER BANK] juntos de novo.'],'BANCO 2 some da tela e os pads voltam a escolher timbres.',['PADS BANCO 1']],
 ]],
