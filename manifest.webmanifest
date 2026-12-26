@@ -1,7 +1,7 @@
 {
-  "name": "SMK37 Culto",
-  "short_name": "SMK37 Culto",
-  "description": "Mapas, simulador e instalador do firmware SMK37 Culto para o SMK-37 Elite",
+  "name": "Stage Elite",
+  "short_name": "Stage Elite",
+  "description": "Mapas, simulador e instalador do firmware Stage Elite para o SMK-37 Elite",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
