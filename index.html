@@ -487,6 +487,11 @@
   const $ = (q) => document.querySelector(q), PEDE = [0xF0, 0x7D, 0x53, 0x4D, 1, 0xF7];
   let midi = null, timer = 0, ultima = 0, base = null, linhas = [], acum = null, tLinha = 0, inicio = 0, porta = null, resumo = null;
   const hora = (d = new Date()) => d.toLocaleTimeString('pt-BR');
+  /* o que ja foi gravado fica no navegador: sair da aba ou abrir a ficha no meio nao perde nada (Limpar apaga) */
+  const GK = 'smk37culto.monitor';
+  const guarda = () => { try { localStorage.setItem(GK, JSON.stringify({ linhas, resumo, inicio })); } catch (e) { /* (cheio) */ } };
+  /* o relogio num Worker: com a aba escondida (o Reaper na frente) o Chrome espaca os timers da pagina, os do Worker nao */
+  const relogio = (() => { try { return new Worker(URL.createObjectURL(new Blob(['let t=0;onmessage=(e)=>{clearInterval(t);if(e.data)t=setInterval(()=>postMessage(0),e.data);}'], { type: 'text/javascript' }))); } catch (e) { return null; } })();
   const st = (t, c) => { $('#monst').textContent = t; $('#monst').className = 'inststatus ' + (c || ''); };
   const le = (d) => {
     if (d.length < 21 || d[0] !== 0xF0 || d[1] !== 0x7D || d[2] !== 0x53 || d[3] !== 0x4D || d[4] !== 2) return null;
@@ -504,14 +509,14 @@
   const grava = (r, novas) => {
     const t = hora() + '  CPU ' + r.cpu + '% (pico ' + r.pico + '%)  notas ' + r.nmax + '  falhas ' + (novas ? '+' + novas + ' (' + (r.falhas - base) + ' na sessão)' : r.falhas - base) +
       '  limitador ' + r.lim + '%' + (r.clip ? '  deformou ' + r.clip : '') + (r.aperto ? '  aliviando ' + r.aperto : '') + '  | ' + timbres(r);
-    linhas.push(t);
+    linhas.push(t); guarda();
     const el = $('#monlog'); el.hidden = false; el.textContent = linhas.join('\n'); el.scrollTop = el.scrollHeight;
   };
   const recebe = (ev) => {
     const r = le(Array.from(ev.data));
     if (!r) return;
     porta = ev.target.name; ultima = Date.now();
-    if (base === null) base = r.falhas, resumo = { pico: 0, falhas: 0, lim: 100, clip: 0, nmax: 0, quando: [] };
+    if (base === null) base = r.falhas, resumo = resumo || { pico: 0, falhas: 0, lim: 100, clip: 0, nmax: 0, quando: [] };
     const novas = Math.max(0, r.falhas - (acum ? acum.falhasAte : base));
     acum = acum ? { ...r, pico: Math.max(acum.pico, r.pico), nmax: Math.max(acum.nmax, r.nmax), lim: Math.min(acum.lim, r.lim), clip: acum.clip + r.clip,
       aperto: Math.max(acum.aperto, r.aperto), novas: acum.novas + novas, falhasAte: r.falhas } : { ...r, novas, falhasAte: r.falhas };
@@ -537,10 +542,12 @@
     try { midi = midi || await navigator.requestMIDIAccess({ sysex: true }); } catch (e) { return st('O navegador não deixou usar MIDI. No ícone ao lado do endereço, deixe “Dispositivos MIDI” em Permitir.', 'ruim'); }
     for (const i of midi.inputs.values()) i.addEventListener('midimessage', recebe);
     if (!linhas.length) inicio = Date.now(), linhas.push('Monitor do Stage Elite, ' + new Date().toLocaleDateString('pt-BR') + ', começou às ' + hora() + '. Uma linha a cada 10 s (o pior do período) e na hora de cada falha.');
-    ultima = 0; liga(true); $('#moncopia').disabled = false; pergunta(); timer = setInterval(pergunta, 2000);
+    ultima = 0; liga(true); $('#moncopia').disabled = false; pergunta();
+    if (relogio) relogio.onmessage = pergunta, relogio.postMessage(2000), timer = 1; else timer = setInterval(pergunta, 2000);
   });
   const para = () => {
-    clearInterval(timer); timer = 0; liga(false);
+    if (relogio) relogio.postMessage(0); else clearInterval(timer);
+    timer = 0; liga(false);
     if (midi) for (const i of midi.inputs.values()) i.removeEventListener('midimessage', recebe);
   };
   $('#monpara').addEventListener('click', () => { para(); st('Parado. O resultado continua aqui para copiar.'); });
@@ -553,11 +560,19 @@
     catch (e) { const t = document.createElement('textarea'); t.value = txt; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); st('Copiado. Cole na conversa.', 'ok'); }
   });
   $('#monlimpa').addEventListener('click', () => {
-    linhas = []; base = null; acum = null; resumo = null; tLinha = 0; inicio = Date.now();
+    linhas = []; base = null; acum = null; resumo = null; tLinha = 0; inicio = Date.now(); localStorage.removeItem(GK);
     $('#monlog').hidden = true; $('#monagora').hidden = true; $('#montimbres').textContent = ''; $('#moncopia').disabled = !timer;
     if (timer) linhas.push('Monitor do Stage Elite, ' + new Date().toLocaleDateString('pt-BR') + ', recomeçou às ' + hora() + '.');
     st(timer ? 'Limpo. Continuo gravando.' : '');
   });
+  try {   /* a gravacao de antes (a pagina fechou ou trocou no meio): volta, e o Comecar continua nela */
+    const g = JSON.parse(localStorage.getItem(GK) || 'null');
+    if (g && g.linhas && g.linhas.length) {
+      linhas = g.linhas; resumo = g.resumo; inicio = g.inicio;
+      $('#monlog').hidden = false; $('#monlog').textContent = linhas.join('\n'); $('#moncopia').disabled = false;
+      st('A gravação de antes continua aqui. Começar continua nela; Limpar apaga.');
+    }
+  } catch (e) { /* (nada guardado) */ }
   window.__monTeste = { le, recebe };   /* (os testes da pagina) */
 })();
 </script>
