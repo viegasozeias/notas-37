@@ -57,7 +57,7 @@ footer p{max-width:66ch;margin:0 0 10px}
 </style></head><body>
 <header><div class="w"><a href="./">← Voltar ao app</a><h1>Ficha de teste do Stage Elite</h1>
 <p>Abra um teste, faça os passos no teclado e marque o resultado. O que está em laranja no desenho é o que você vai usar.</p>
-<p><b>Vale para:</b> base Stage 37 v1.2.2, site 26/12 (knobs com HOLD e volume do fundo). Se o seu teclado tem uma versão anterior, envie de novo pela aba Instalar antes de testar.</p>
+<p><b>Vale para:</b> base Stage 37 v1.2.2, site 26/12 (sem a mão esquerda). Se o seu teclado tem uma versão anterior, envie de novo pela aba Instalar antes de testar.</p>
 <div class="barra" id="barra"></div><p id="conta" role="status"></p></div></header>
 <main class="w">
 <div class="acoes"><button id="prox">Ir para o próximo</button><button id="falhas" aria-pressed="false">Só os que falharam</button><button id="copia">Copiar resultado</button><button id="zera">Recomeçar</button></div>
@@ -113,13 +113,6 @@ const S=[
  ['hdes','Desligar o fundo',['play'],['Segure o [PLAY] por 1 segundo.'],'O fundo some devagar e a luz do PLAY apaga.',['HOLD FUNDO DESLIGADO']],
  ['hfx','Cortar tudo com FX',['play','fx'],['Ligue o fundo outra vez.','Aperte [FX].'],'Todo o som para na hora e o HOLD desliga.',['PÂNICO TODAS AS NOTAS CORTADAS']],
 ]],
-['Mão esquerda','Função nossa, dentro do CHORD. Deixe SCALE apagado antes de começar.',[
- ['mliga','Escolher o modo MÃO ESQ.',['chord','k3'],['Segure [CHORD] por 3 segundos, até abrir a tela ESCALA E ACORDE.','Gire o [KNOB 3] para a direita até o fim: MÃO ESQ.','Dê um toque no [CHORD] para sair.'],'A tela fecha e a luz do CHORD continua acesa.',['ACORDE MÃO ESQ.'],'Se o knob 3 mostrar “o da escala”, aperte SCALE para apagar e gire de novo.'],
- ['mtoca','Tocar com a mão esquerda',['n0-11'],['Toque uma tecla por vez na primeira oitava, de C3 a B3.'],'Cada tecla soa três notas: a tônica, a quinta e a oitava.'],
- ['mdir','Tocar com a mão direita',['n12-36'],['Toque do C4 para cima.'],'Cada tecla soa uma nota só, uma oitava acima do normal. O C4 soa como C5.'],
- ['mhold','Fundo com um dedo só',['chord','play','n0-11'],['Com a camada ligada e CHORD aceso, aperte [PLAY].','Toque e solte uma tecla entre C3 e B3.'],'O fundo fica com a tônica, a quinta e a oitava.',0,'Para desligar o fundo, segure PLAY por 1 segundo.'],
- ['mdes','Ligar e desligar rápido',['chord'],['Dê um toque no [CHORD] para apagar e toque.','Dê outro toque para acender.'],'Apagado, o teclado toca normal. Aceso, volta em MÃO ESQ., sem precisar escolher de novo.',['ACORDE DESLIGADO']],
-]],
 ['Banco 2 e bateria','Função nossa. A lista abaixo é a do botão Bateria sem pendrive, na aba Mapas.',[
  ['b2','Ir para o banco 2',['kb','fb'],['Toque algumas notas.','Aperte [KNOB BANK] e [FADER BANK] juntos.','Toque as mesmas notas.'],'O alto da tela mostra BANCO 2 e as luzes dos pads mudam. O timbre das teclas continua o mesmo.',['PADS BANCO 2']],
  ['bat','Tocar a bateria',['pt5','pt6','pt7','pb5','pb6'],['No banco 2, pad 5: Kick em cima, Sub Kick embaixo.','Pad 6: Clap em cima, Wood embaixo.','Pad 7: Tumb 1 em cima.'],'Cada pad toca a peça certa, e a luz fica forte enquanto o som dura.',0,'Os pads 1 a 4 e o 7 de baixo ficam apagados e não tocam nada, a não ser que você tenha posto algo neles.'],
@@ -131,8 +124,10 @@ const S=[
 ]],
 ['Escala, acorde, arpejo e repetição','Funções do Stage 37. Um toque liga ou desliga. Segurar 3 segundos abre os ajustes.',[
  ['esc','Escala',['scale','n24-35'],['Dê um toque no [SCALE].','Segure [SCALE] e aperte uma tecla de C5 a B5 para escolher o tom.','Toque teclas fora desse tom.','Dê um toque no [SCALE] para apagar.'],'As teclas fora da escala tocam a nota vizinha de baixo, então nada soa fora do tom.',['ESCALA C MAIOR'],'O tom e o tipo de escala na mensagem são os que estiverem escolhidos. Nos ajustes, o knob 1 muda o tom e o knob 2 muda a escala.'],
- ['aco','Acorde com uma tecla',['chord','k3','k4'],['Com SCALE apagado, segure [CHORD] por 3 segundos.','Gire o [KNOB 3] até MAIOR e o [KNOB 4] até TRÍADE.','Toque uma tecla só.','Volte o [KNOB 3] para MÃO ESQ. e dê um toque no [CHORD] para sair.'],'Uma tecla toca o acorde maior inteiro.',0,'Há também MENOR, DOMINANTE, DIMINUTO, AUMENTADO e SUS4. O knob 4 vai da tríade à 13ª.'],
- ['arp','Arpejador',['arp'],['Apague [CHORD] e dê um toque no [ARP].','Segure um acorde.','Segure [ARP] por 3 segundos e gire o [KNOB 1] para mudar o andamento.','Dê um toque no [ARP] para sair e outro para desligar.'],'As notas do acorde tocam uma por vez, no andamento da tela.',['ARPEJADOR 120 BPM · 1/8'],'Os números da mensagem são os que estiverem ajustados.'],
+ ['aco','Acorde com uma tecla',['chord','k3','k4'],['Com SCALE apagado, segure [CHORD] por 3 segundos.','Gire o [KNOB 3] até MAIOR e o [KNOB 4] até TRÍADE.','Toque uma tecla só.','Dê um toque no [CHORD] para sair da tela e toque de novo.'],'Uma tecla toca o acorde maior inteiro, com a tela aberta e depois de sair. A luz do CHORD fica acesa.',0,'Há também MENOR, DOMINANTE, DIMINUTO, AUMENTADO e SUS4. O knob 4 vai da tríade à 13ª. MÃO ESQ. não deve mais aparecer.'],
+ ['acodes','Ligar e desligar o acorde',['chord'],['Dê um toque no [CHORD] para apagar e toque.','Dê outro toque para acender e toque.','Apague de novo no fim.'],'Apagado, cada tecla toca uma nota. Aceso, volta no mesmo acorde que você escolheu.',['ACORDE DESLIGADO','ACORDE MAIOR · TRÍADE'],'O nome do acorde na mensagem é o que estiver escolhido.'],
+ ['acohold','Fundo com um dedo só',['chord','play','pb'],['Com uma camada ligada e [CHORD] aceso, aperte [PLAY].','Toque e solte uma tecla.','Apague [CHORD] e toque por cima.'],'O fundo fica com o acorde inteiro, e as teclas voltam a tocar uma nota cada.',0,'Para desligar o fundo, segure [PLAY] por 1 segundo.'],
+ ['arp','Arpejador',['arp'],['Confira que [CHORD] está apagado e dê um toque no [ARP].','Segure um acorde.','Segure [ARP] por 3 segundos e gire o [KNOB 1] para mudar o andamento.','Dê um toque no [ARP] para sair e outro para desligar.'],'As notas do acorde tocam uma por vez, no andamento da tela.',['ARPEJADOR 120 BPM · 1/8'],'Os números da mensagem são os que estiverem ajustados.'],
  ['nr','Note Repeat',['nr','arp'],['Dê um toque no [NOTE REPEAT] e segure um acorde.','Com ele ligado, dê um toque no [ARP].','Desligue o [ARP].'],'O acorde inteiro se repete no ritmo. Ao ligar o ARP, a luz do NOTE REPEAT apaga, porque só um funciona por vez.',['REPETIR 120 BPM · 1/16'],'Os números da mensagem são os que estiverem ajustados.'],
 ]],
 ['Ajustes, computador e Bluetooth','O modo controlador usa o teclado para comandar outro aparelho.',[
