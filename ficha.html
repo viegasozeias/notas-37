@@ -57,7 +57,7 @@ footer p{max-width:66ch;margin:0 0 10px}
 </style></head><body>
 <header><div class="w"><a href="./">← Voltar ao app</a><h1>Ficha de teste do Stage Elite</h1>
 <p>Abra um teste, faça os passos no teclado e marque o resultado. O que está em laranja no desenho é o que você vai usar.</p>
-<p><b>Vale para:</b> base Stage 37 v1.2.2, site 26/12 (visor vermelho). O firmware mudou nesta versão: envie de novo pela aba Instalar antes de testar.</p>
+<p><b>Vale para:</b> base Stage 37 v1.2.2, site 27/12 (coluna da camada). O firmware mudou nesta versão: envie de novo pela aba Instalar antes de testar.</p>
 <div class="barra" id="barra"></div><p id="conta" role="status"></p></div></header>
 <main class="w">
 <div class="acoes"><button id="prox">Ir para o próximo</button><button id="falhas" aria-pressed="false">Só os que falharam</button><button id="copia">Copiar resultado</button><button id="zera">Recomeçar</button></div>
@@ -74,6 +74,7 @@ const S=[
 ['Ligar e conferir','Deixe a caixa em volume baixo para começar.',[
  ['liga2','O teclado liga com o Stage Elite',['tela'],['Desligue e ligue o teclado, sem o pé no pedal.','Olhe a tela de início e espere ela passar.'],'A tela de início mostra STAGE ELITE grande, com oito colunas de luzes embaixo. Depois a tela fica vermelha com janelas pretas: STAGE ELITE em branco no alto e o nome do timbre bem grande.',['STAGE ELITE'],'Se aparecer a tela antiga, sem o vermelho, o firmware novo ainda não foi enviado.'],
  ['visor','Ler a tela nova',['tela','pt','pb','kb'],['Escolha um timbre em cima e ligue uma camada.','Compare o número ao lado de cada nome com o pad que você apertou.','Toque fraco e forte olhando as colunas de luzes da direita.','Aperte [KNOB BANK] e depois aperte de novo.'],'O número é o lugar do timbre: 1:4 quer dizer banco 1, pad 4. As colunas sobem com o som de cada timbre. O número com fundo branco é o do timbre que os knobs mexem: com KNOB BANK aceso, passa para a camada.',0,'Os desenhos dos timbres saíram da tela. A pilha fica amarela quando está acabando. Veja de longe e no escuro, como no palco, e anote se algo ficar difícil de ler.'],
+ ['colcam','A coluna da camada acompanha o som',['tela','pt','pb','n0-36'],['Escolha o piano em cima e ligue um pad na camada.','Toque fraco e depois forte, olhando a coluna de luzes de baixo.','Solte tudo e espere o som sumir.','Troque a camada por um som de ataque, como o DX PIANO, e repita.'],'A coluna de baixo sobe quando você toca e desce quando o som some, em degraus finos. O som continua sem estalo.',0,'Com um pad ela se mexe menos que com um piano, porque o som do pad é mais parado. Se os estalos aumentarem em relação à versão anterior, marque Falhou e anote. Aí dá para voltar como estava.'],
  ['master','Volume geral',['k8'],['Segure um acorde.','Gire o [KNOB 8] para um lado e para o outro.'],'O volume do som todo sobe e desce. A tela mostra os knobs 5 a 8, com MASTER no último, e volta sozinha depois de 8 segundos.'],
 ]],
 ['Timbres e camada','A camada é um segundo som somado ao primeiro. Na tela ela aparece como LAYER.',[
