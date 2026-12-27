@@ -57,7 +57,7 @@ footer p{max-width:66ch;margin:0 0 10px}
 </style></head><body>
 <header><div class="w"><a href="./">← Voltar ao app</a><h1>Ficha de teste do Stage Elite</h1>
 <p>Abra um teste, faça os passos no teclado e marque o resultado. O que está em laranja no desenho é o que você vai usar.</p>
-<p><b>Vale para:</b> base Stage 37 v1.2.2, site 27/12 (coluna da camada). O firmware mudou nesta versão: envie de novo pela aba Instalar antes de testar.</p>
+<p><b>Vale para:</b> base Stage 37 v1.2.2, site 27/12 (escala na tela). O firmware mudou nesta versão: envie de novo pela aba Instalar antes de testar.</p>
 <div class="barra" id="barra"></div><p id="conta" role="status"></p></div></header>
 <main class="w">
 <div class="acoes"><button id="prox">Ir para o próximo</button><button id="falhas" aria-pressed="false">Só os que falharam</button><button id="copia">Copiar resultado</button><button id="zera">Recomeçar</button></div>
@@ -132,6 +132,7 @@ const S=[
 ]],
 ['Escala, acorde, arpejo e repetição','Funções do Stage 37. Um toque liga ou desliga. Segurar 3 segundos abre os ajustes.',[
  ['esc','Escala',['scale','n24-35'],['Dê um toque no [SCALE].','Segure [SCALE] e aperte uma tecla de C5 a B5 para escolher o tom.','Toque teclas fora desse tom.','Dê um toque no [SCALE] para apagar.'],'As teclas fora da escala tocam a nota vizinha de baixo, então nada soa fora do tom.',['ESCALA C MAIOR'],'O tom e o tipo de escala na mensagem são os que estiverem escolhidos. Nos ajustes, o knob 1 muda o tom e o knob 2 muda a escala.'],
+ ['esctela','A escala fica escrita na tela',['scale','f1','kb','fb','tela'],['Dê um toque no [SCALE] e olhe a faixa do alto da tela.','Mexa no [FADER 1] e espere o aviso do volume sumir.','Aperte [KNOB BANK] e [FADER BANK] juntos para ir ao banco 2. Aperte os dois de novo para voltar.','Dê um toque no [SCALE] para apagar.'],'O tom e o tipo ficam em amarelo no alto da tela o tempo todo e voltam sozinhos depois do aviso do fader. Ao apagar, volta STAGE ELITE.',['ESCALA C MAIOR','BANCO 2 · C MAIOR'],'O tom e o tipo são os que você escolheu. Se o nome for comprido e a oitava ou o tom estiverem alterados, fica só o nome da escala.'],
  ['aco','Acorde com uma tecla',['chord','k3','k4'],['Com SCALE apagado, segure [CHORD] por 3 segundos.','Gire o [KNOB 3] até MAIOR e o [KNOB 4] até TRÍADE.','Toque uma tecla só.','Dê um toque no [CHORD] para sair da tela e toque de novo.'],'Uma tecla toca o acorde maior inteiro, com a tela aberta e depois de sair. A luz do CHORD fica acesa.',0,'Há também MENOR, DOMINANTE, DIMINUTO, AUMENTADO e SUS4. O knob 4 vai da tríade à 13ª. MÃO ESQ. não deve mais aparecer.'],
  ['acodes','Ligar e desligar o acorde',['chord'],['Dê um toque no [CHORD] para apagar e toque.','Dê outro toque para acender e toque.','Apague de novo no fim.'],'Apagado, cada tecla toca uma nota. Aceso, volta no mesmo acorde que você escolheu.',['ACORDE DESLIGADO','ACORDE MAIOR · TRÍADE'],'O nome do acorde na mensagem é o que estiver escolhido.'],
  ['acohold','Fundo com um dedo só',['chord','play','pb'],['Com uma camada ligada e [CHORD] aceso, aperte [PLAY].','Toque e solte uma tecla.','Apague [CHORD] e toque por cima.'],'O fundo fica com o acorde inteiro, e as teclas voltam a tocar uma nota cada.',0,'Para desligar o fundo, segure [PLAY] por 1 segundo.'],
